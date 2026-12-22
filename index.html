@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H-A奇点社区 · AI 学习工作台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182b35;--muted:#657780;--line:#dce4df;--paper:#f5f7f3;--teal:#087f72;--mint:#aaf0d1;--nav:#122832;--soft:#e5f4ec}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit}button,a{cursor:pointer}button{color:inherit}a{color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3aa891;outline-offset:3px}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--nav);color:#c0d0d2;padding:29px 18px 20px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:3}
+.brand{display:flex;gap:12px;align-items:center;padding:0 6px 31px;color:#fff}.brandmark{width:42px;height:42px;flex:none}.brand strong{display:block;font-size:19px;letter-spacing:1px}.brand small{font-size:10px;letter-spacing:2px;color:#9db8b9}
+.navlabel{font-size:11px;color:#829da3;letter-spacing:2px;padding:8px 12px 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#bdcdd0;display:flex;align-items:center;gap:13px;text-align:left;padding:12px 14px;border-radius:9px;font-weight:550}.nav button:hover{background:#203e46}.nav button.active{background:#244a49;color:#b1f5d3;box-shadow:inset 3px 0 #79e2b4}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sidebottom{margin-top:auto;padding:17px 5px 0}.sidebox{border:1px solid #36515a;border-radius:13px;padding:14px;background:#19343d}.sidebox strong{color:#e1f0e9;font-size:13px}.sidebox p{margin:5px 0 12px;font-size:12px;color:#a7bdc0}.bar{height:6px;border-radius:8px;overflow:hidden;background:#dce7e1}.fill{height:100%;background:#29a580;border-radius:8px;transition:width .2s}.sidebox .bar{background:#36515a}.sidebox .fill{background:#8de8bb}.sidefoot{font-size:11px;color:#8da5aa;margin:14px 4px 0}
+main{min-width:0}.topbar{height:65px;border-bottom:1px solid var(--line);background:#fcfdfa;display:flex;align-items:center;justify-content:space-between;padding:0 38px}.crumb{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}.crumb b{color:var(--ink);font-weight:600}.local{display:flex;align-items:center;gap:8px;color:#46665c;font-size:12px;border:1px solid #dce8df;background:#edf5ed;border-radius:20px;padding:6px 11px}.dot{height:8px;width:8px;border-radius:50%;background:#25a47c}.content{max-width:1450px;margin:0 auto;padding:29px 38px 44px}
+.hero{position:relative;overflow:hidden;border-radius:21px;background:linear-gradient(115deg,#142f39 5%,#17443f 65%,#1a5049);color:#fff;min-height:272px;display:flex;align-items:center;padding:30px 35px;isolation:isolate;box-shadow:0 8px 22px #16382d13}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#a6e6ce0b 1px,transparent 1px),linear-gradient(90deg,#a6e6ce0b 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(90deg,transparent,#000)}
+.heroText{width:63%;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:2px;color:#b4f3d4}.eyebrow:before{content:"";width:18px;height:2px;background:#9ee9c3}.hero h1{font-size:clamp(27px,3vw,43px);line-height:1.25;letter-spacing:-1.3px;margin:12px 0 10px;font-weight:750}.hero h1 em{font-style:normal;color:#adf2d0}.hero p{color:#c0d8d3;max-width:570px;margin:0 0 19px;font-size:14px}.heroArt{position:absolute;right:0;top:0;width:40%;height:100%;pointer-events:none}.heroArt svg{width:100%;height:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 15px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn:hover{filter:brightness(.96)}.primary{background:#0a796b;color:#fff;border-color:#0a796b}.hero .primary{background:#a8efcb;color:#153b32;border-color:#a8efcb}.ghost{background:transparent;color:inherit;border-color:#ffffff46}
+.section{margin-top:29px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.sectionhead h2,.pagehead h1{margin:0;font-size:24px;letter-spacing:-.7px;line-height:1.3}.sectionhead p,.pagehead p{color:var(--muted);margin:4px 0 0;font-size:13px}.linkbtn{border:0;background:transparent;color:var(--teal);font-weight:650;padding:5px 0;white-space:nowrap}
+.stagegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stage{border:1px solid var(--line);background:#fff;text-align:left;border-radius:15px;padding:16px 15px 13px;min-width:0;display:flex;flex-direction:column;align-items:stretch;transition:transform .15s,border-color .15s}.stage:hover{transform:translateY(-2px);border-color:#7ebcaa}.stage.current{border-color:#58ae91;box-shadow:0 0 0 1px #58ae9130;background:#fbfffb}.stageTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.tile{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#dff3e8;color:#147c64}.tile .ico{width:23px;height:23px}.t1{background:#e5edfb;color:#456ca9}.t2{background:#f9eadc;color:#ad6634}.t3{background:#eee6fa;color:#7652a7}.num{font-size:11px;font-weight:750;letter-spacing:1.2px;color:#7a8a90}.stage h3{font-size:17px;line-height:1.3;margin:0 0 5px}.stage p{font-size:12px;color:var(--muted);margin:0 0 16px;flex:1}.stagefoot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px}.tag{display:inline-flex;align-items:center;border-radius:20px;background:#e3f3e9;color:#16775b;padding:3px 8px;font-size:11px;font-weight:650}.stage .bar{height:4px}
+.lower{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:16px}.panel{border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px;min-width:0}.panel h3{font-size:19px;margin:0 0 5px;line-height:1.35}.panel p{margin:0;color:var(--muted)}.lessonLabel{color:var(--teal);font-size:11px;font-weight:750;letter-spacing:1px;margin-bottom:8px}.lessonrow{display:flex;gap:13px;align-items:flex-start}.lessonicon{width:43px;height:43px;border-radius:12px;background:var(--soft);color:var(--teal);display:grid;place-items:center;flex:none}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.pill{border:1px solid #dfe7e1;border-radius:20px;padding:3px 9px;color:#50646b;font-size:11px;background:#f7f9f6}
+.checklist{display:grid;gap:7px;margin:13px 0}.check{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#344951;cursor:pointer}.check input{accent-color:var(--teal);width:16px;height:16px;margin:2px 0 0;flex:none}
+.concept{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #e5ebe6;padding:10px 0}.concept:last-child{border-bottom:0;padding-bottom:0}.concept b{display:block;font-size:14px}.concept small{display:block;color:var(--muted);font-size:12px}.letter{width:35px;height:35px;border-radius:10px;background:#e5f2ec;color:#237761;display:grid;place-items:center;font-size:13px;font-weight:750;flex:none}.concept:nth-of-type(2) .letter{background:#e8edf9;color:#4b659d}.concept:nth-of-type(3) .letter{background:#f8ecdf;color:#a16b39}.concept:nth-of-type(4) .letter{background:#efe8f8;color:#7854a3}.arrow{margin-left:auto;color:#879a9c}
+.pagehead{margin:0 0 20px}.stack{display:grid;gap:14px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:20px;font-size:13px}.chip.active{background:#17483f;border-color:#17483f;color:#fff}.field{border:1px solid #cfdcd4;background:#fff;border-radius:9px;padding:10px 12px;min-width:0;color:var(--ink)}.search{width:100%;margin-bottom:15px}
+.lessonItem{display:flex;gap:14px;align-items:center}.lessonItem .btn{margin-left:auto;flex:none}.lessonItem .tile{flex:none}.detail{max-width:850px}.detail h2{font-size:27px;margin:8px 0}.detail h3{margin:22px 0 8px}.detail ul,.detail ol{padding-left:22px}.detail li{margin:5px 0}.callout{background:#edf6ef;border:1px solid #cce4d5;border-radius:12px;padding:14px;margin:14px 0;color:#245842}.detail .checklist{padding:12px;background:#f7f9f6;border-radius:10px}.quizopt{display:block;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer}.quizopt input{accent-color:var(--teal);margin-right:8px}.notice{font-size:13px;color:var(--teal);margin:8px 0}
+.toolsgrid,.workgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.toolsgrid .panel p,.workgrid .panel p{margin:7px 0 12px}.template{white-space:pre-wrap;background:#f2f6f2;border:1px solid var(--line);padding:14px;border-radius:10px;font-family:inherit;color:#304b42}.footer{margin-top:28px;font-size:11px;color:#78888b}
+@media(max-width:1100px){.layout{grid-template-columns:200px minmax(0,1fr)}.sidebar{padding-left:12px;padding-right:12px}.content{padding:24px}.topbar{padding:0 24px}.stagegrid{gap:8px}.stage{padding:12px 10px}.stage h3{font-size:15px}.hero{padding:25px}.heroText{width:66%}.heroArt{width:34%}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto;padding:10px 14px;display:block}.brand{padding:0 0 9px}.brandmark{width:30px;height:30px}.brand strong{font-size:16px}.brand small,.navlabel,.sidebottom{display:none}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px;gap:6px}.nav .ico{width:16px;height:16px}.nav button.active{box-shadow:inset 0 -2px #79e2b4}.topbar{height:45px}.stagegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:30px}.lower{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.content{padding:15px}.topbar{padding:0 15px}.hero{min-height:0;padding:21px 18px}.heroText{width:100%}.heroArt{opacity:.14;width:55%}.hero h1{font-size:27px}.lower,.toolsgrid,.workgrid{grid-template-columns:1fr}.section{margin-top:22px}.sectionhead h2,.pagehead h1{font-size:21px}.stage{padding:12px}.panel{padding:15px}.local{font-size:10px}.lessonItem{flex-wrap:wrap}.lessonItem .btn{margin-left:0}}
+.startgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.startcard{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.startcard h3{margin:0}.startcard p{flex:1}.startcard .linkbtn{margin-top:3px}
+.tag.blue{background:#e5edfb;color:#456ca9}.tag.orange{background:#f9eadc;color:#ad6634}
+.quickterms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.quickterms .concept{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;min-width:0}
+.planSettings{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px}
+.planSettings label,.noteLabel{display:grid;gap:5px;color:var(--muted);font-size:13px}
+.planList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.planWeek .weekHead{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.planWeek .weekHead .tile{flex:none}.planWeek .callout{font-size:13px}
+.planWeek details,.resource{margin:12px 0;padding:9px 0;color:var(--muted)}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+.planWeek details .actions{margin-top:9px}.weekNote{width:100%;min-height:66px;resize:vertical}
+.planWeek .check{margin-top:9px}.resource p{margin:7px 0}
+@media(max-width:850px){.quickterms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.startgrid,.planList{grid-template-columns:1fr}.quickterms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Soft colors and subtle patterns */
+:root{--paper:#f7f3ee;--ink:#30334a;--muted:#65657b;--line:#e5dfe9;--nav:#303047;--teal:#6353a4;--soft:#eee7fb}
+body{background-color:#f7f3ee;background-image:radial-gradient(ellipse at 12% 12%,#e7ddfa 0,transparent 34%),radial-gradient(ellipse at 93% 28%,#d5eee5 0,transparent 32%),radial-gradient(ellipse at 65% 88%,#f7dfcd 0,transparent 34%);background-attachment:fixed}
+.sidebar{background:linear-gradient(165deg,#33344f,#3c3652 60%,#303c50);color:#ded9ed}
+.brandmark{filter:drop-shadow(0 3px 7px #18152730)}
+.brand small,.navlabel,.sidefoot{color:#b7b0ca}
+.nav button{color:#d6d2e5}.nav button:hover{background:#ffffff14}
+.nav button.active{background:#65577e;color:#fff;box-shadow:inset 3px 0 #cfb8ff}
+.sidebox{background:#ffffff0d;border-color:#ffffff24}.sidebox p{color:#c8c1d9}
+.sidebox .bar{background:#ffffff20}.sidebox .fill{background:#c6aff4}
+.topbar{background:#faf6f2d9;border-color:#e4dce8;backdrop-filter:blur(12px)}
+.local{background:#e9f2e9;border-color:#d8e6dc;color:#48685a}
+.hero{background:linear-gradient(115deg,#eee5fc 0%,#e5e6fb 48%,#d5f1e4 100%);color:#30334a;border:1px solid #dcd8ec;box-shadow:0 7px 22px #6b54751a}
+.hero:before{background-image:linear-gradient(#7063a00e 1px,transparent 1px),linear-gradient(90deg,#7063a00e 1px,transparent 1px);mask-image:linear-gradient(90deg,transparent,#000)}
+.hero h1 em{color:#6651aa}.hero p{color:#53556e}.hero .eyebrow{color:#6353a4}.hero .eyebrow:before{background:#8671c7}
+.hero .primary,.primary{background:#6653a7;border-color:#6653a7;color:#fff}
+.hero .ghost{border-color:#aba1c9;color:#51456f;background:#ffffff38}
+.heroArt{background:radial-gradient(ellipse at center,#ffffff65,transparent 64%)}
+.panel,.stage,.concept,.btn,.field,.chip{border-color:var(--line)}
+.panel,.stage,.quickterms .concept{background:#fffdf9e8;box-shadow:0 3px 12px #71618a0b}
+.stage.current{background:#f6f0ff;border-color:#a99bd8;box-shadow:0 0 0 1px #b5a4df30}
+.stage:hover,.portalCard:hover{border-color:#afa0d4}
+.tile{background:#e4dcfa;color:#6652a0}.t1{background:#dbe9fb;color:#4b68a0}.t2{background:#f9e3d1;color:#a46539}.t3{background:#d6eee3;color:#367b61}
+.tag{background:#e8dff9;color:#5c4891}.tag.blue{background:#dce9fb;color:#47699e}.tag.orange{background:#fae1cc;color:#95582f}
+.bar{background:#e6dfee}.fill{background:#927bc9}
+.linkbtn,.lessonLabel,summary{color:#6450a3}
+.chip.active{background:#6653a7;border-color:#6653a7;color:#fff}
+.callout{background:#eef1e4;border-color:#dbe5d0;color:#405a45}
+.quickterms .concept{background:#fffaf4}
+.portalBanner{background:linear-gradient(115deg,#e9ddfc,#dce8fd 54%,#d5eee2);border:1px solid #d9d3e9;border-radius:20px;padding:26px 30px;position:relative;overflow:hidden}
+.portalBanner:after{content:"✦";position:absolute;right:9%;top:4%;font-size:90px;color:#8670c02b;pointer-events:none}
+.portalBanner h1{margin:6px 0;font-size:32px;line-height:1.3}.portalBanner p{margin:0;color:var(--muted);max-width:680px}
+.portalFilters{margin:22px 0 16px}
+.portalGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.portalCard{border:1px solid var(--line);border-radius:18px;background:#fffdf9ed;overflow:hidden;box-shadow:0 4px 14px #71618a12;transition:transform .15s,border-color .15s}
+.portalCard:hover{transform:translateY(-2px)}
+.portalArt{background:linear-gradient(150deg,var(--portal-a),#fffaf2);height:112px;display:flex;align-items:center;justify-content:center}
+.portalArt svg{width:200px;height:112px}
+.portalBody{padding:17px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.portalTitle{display:flex;align-items:center;justify-content:space-between;width:100%}
+.portalOrg{font-size:11px;letter-spacing:.7px;color:var(--muted)}.portalTitle h3{font-size:22px;margin:0;line-height:1.3}
+.favBtn{border:1px solid var(--line);background:#fff9f1;border-radius:50%;width:34px;height:34px;color:#756687;font-size:20px;line-height:1}
+.favBtn.saved{color:#a26323;background:#fff0cc;border-color:#edce9a}
+.portalBody p{margin:0;color:var(--ink)}.portalTry{font-size:12px;color:var(--muted);background:#f3eff8;border-radius:9px;padding:9px 10px;min-height:54px;width:100%}
+.portalLink{color:#5d4997;border-color:#d9cdef;background:#f6f0ff;width:100%;margin-top:2px}
+@media(max-width:1050px){.portalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.portalGrid{grid-template-columns:1fr}.portalBanner{padding:20px}.portalBanner h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Mist blue theme */
+:root{--paper:#e8f2fb;--ink:#263c56;--muted:#506a83;--line:#c9ddeb;--nav:#263f5a;--teal:#356a9f;--soft:#dbeafb}
+body{background-color:#e5f1fa;background-image:radial-gradient(ellipse at 12% 10%,#d4e4fb 0,transparent 36%),radial-gradient(ellipse at 93% 28%,#cbe9ed 0,transparent 33%),radial-gradient(ellipse at 65% 88%,#d7e4fa 0,transparent 36%)}
+.sidebar{background:linear-gradient(165deg,#29435f,#344b70 60%,#29495d)}
+.brand small,.navlabel,.sidefoot{color:#b6cce1}
+.nav button{color:#d3e2f2}.nav button.active{background:#48688d;color:#f0f7ff;box-shadow:inset 3px 0 #a9d4ff}
+.sidebox .fill{background:#a7d1fa}
+.topbar{background:#dfedf8dc;border-color:#c6dbea}
+.local{background:#d4e9f1;border-color:#bedbe7;color:#345f70}.dot{background:#4f9ca8}
+.hero{background:linear-gradient(115deg,#d7e7fb 0%,#cee2fa 50%,#c7e8eb 100%);border-color:#bed6eb;color:#263c56;box-shadow:0 7px 22px #50789e20}
+.hero:before{background-image:linear-gradient(#4b7fa914 1px,transparent 1px),linear-gradient(90deg,#4b7fa914 1px,transparent 1px)}
+.hero h1 em{color:#376da9}.hero p{color:#435e78}.hero .eyebrow{color:#356a9f}.hero .eyebrow:before{background:#5a92c8}
+.heroArt{background:radial-gradient(ellipse at center,#e1f4fa80,transparent 64%)}
+.hero .primary,.primary{background:#386fa8;border-color:#386fa8;color:#f1f8ff}
+.hero .ghost{background:#d6e9f8;border-color:#a8c8e5;color:#315a83}
+.panel,.stage,.quickterms .concept,.portalCard{background:#dcebf7e8;border-color:#c3d9eb;box-shadow:0 3px 12px #426c9512}
+.stage.current{background:#d0e5fa;border-color:#84b3df;box-shadow:0 0 0 1px #88b5df40}
+.stage:hover,.portalCard:hover{border-color:#82add6}
+.btn,.field,.chip{background:#d8e9f7;border-color:#b9d2e7;color:#315776}
+.btn.primary{background:#386fa8;color:#f1f8ff;border-color:#386fa8}
+.hero .ghost{background:#d6e9f8}
+.tile,.letter{background:#c5dcf7;color:#386a9e}.t1{background:#cde4f4;color:#397397}.t2{background:#d4def6;color:#526c9e}.t3{background:#c7e4e7;color:#397883}
+.tag,.tag.blue,.tag.orange{background:#c8dff4;color:#345f8b}.tag.blue{background:#c5e2f1;color:#30657d}.tag.orange{background:#d8def5;color:#505f91}
+.bar{background:#bed5e8}.fill{background:#679bd0}
+.linkbtn,.lessonLabel,summary{color:#326b9e}.chip.active{background:#386fa8;border-color:#386fa8;color:#f1f8ff}
+.callout{background:#cfe7ed;border-color:#b6d6df;color:#305c6b}
+.quickterms .concept,.portalTry{background:#d1e4f4}.detail .checklist{background:#d2e5f4}
+.template{background:#d1e4f3;color:#31536c}.quizopt{border-color:#bed5e8}
+.portalBanner{background:linear-gradient(115deg,#cbdff7,#c9e6f1 60%,#c9e8e8);border-color:#b9d5e8}
+.portalBanner:after{color:#6397c52e}.portalLink{background:#c9dff3;color:#315f8c;border-color:#aac9e4}
+.favBtn{background:#d2e5f5;border-color:#b8d3e8;color:#4b7197}.favBtn.saved{background:#c8dff5;color:#386fa8;border-color:#87b2d9}
+.concept:nth-of-type(2) .letter,.concept:nth-of-type(3) .letter,.concept:nth-of-type(4) .letter{background:#c5dcf2;color:#386a9e}
+.sidebox .bar{background:#ffffff20}
+
+/* Hover growth stays within the layout */
+.nav button,.btn,.chip,.tag,.linkbtn,.concept,.stage,.portalCard{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+@media(hover:hover) and (pointer:fine){
+ .nav button:hover{transform:scale(1.045);transform-origin:left center}
+ .btn:hover,.chip:hover,.tag:hover,.linkbtn:hover{transform:scale(1.06)}
+ .concept:hover{transform:scale(1.025);background:#c7dff3}
+ .stage:hover,.portalCard:hover{transform:scale(1.025);position:relative;z-index:1;box-shadow:0 7px 18px #426c9526}
+}
+.nav button:focus-visible,.btn:focus-visible,.chip:focus-visible{outline-color:#4d86bd}
+
+/* Entrance scene */
+.entrance{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 43%,#c2e4f5 0,#d1e4fb 40%,#e4effb 100%);opacity:1;transition:opacity .24s ease;overflow:hidden}
+.entrance:before,.entrance:after{content:"";position:absolute;width:65vmin;height:65vmin;border:1px solid #79add34d;border-radius:50%;pointer-events:none;animation:entryRipple 1.6s ease-out both}
+.entrance:after{animation-delay:.22s}
+.entrance.leaving{opacity:0;pointer-events:none}
+.entranceScene{text-align:center;color:#2e527a;animation:entryAppear .65s ease-out both}
+.orbitScene{width:260px;height:210px;position:relative;margin:auto;animation:entryFloat 1.8s ease-in-out both}
+.orbitScene:before,.orbitScene:after{content:"";position:absolute;inset:43px 9px 38px;border:1px solid #76a8d1aa;border-radius:50%;transform:rotate(-22deg);animation:entryOrbit 2.2s ease-out both}
+.orbitScene:after{inset:29px 27px 25px;border-style:dashed;animation-direction:reverse}
+.orbitScene svg{position:relative;width:100%;height:100%;z-index:1;filter:drop-shadow(0 10px 12px #628cbb44)}
+.entranceName{font-size:30px;font-weight:750;letter-spacing:3px;line-height:1.3}
+.entranceSub{font-size:11px;letter-spacing:3px;color:#55789d;margin-top:4px}
+.entranceProgress{width:130px;height:4px;border-radius:6px;background:#a7cbe7;margin:20px auto 0;overflow:hidden}
+.entranceProgress span{display:block;height:100%;background:#548bc2;border-radius:6px;animation:entryProgress 1.65s ease-out both}
+.entranceSkip{position:absolute;bottom:24px;right:24px;border:1px solid #a4c5e0;background:#d4e8f8;color:#365e83;border-radius:20px;padding:8px 15px}
+@keyframes entryAppear{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes entryFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes entryOrbit{from{transform:rotate(-75deg);opacity:0}to{transform:rotate(-22deg);opacity:1}}
+@keyframes entryRipple{from{transform:scale(.45);opacity:0}35%{opacity:1}to{transform:scale(1.3);opacity:0}}
+@keyframes entryProgress{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){.entrance{display:none}.nav button:hover,.btn:hover,.chip:hover,.tag:hover,.linkbtn:hover,.concept:hover,.stage:hover,.portalCard:hover{transform:none!important}}
+.portalArt{background:linear-gradient(150deg,var(--portal-a),#dcebf8)}
+.portalTry,.portalLink,.favBtn,.entranceSkip{background:#cfe3f5}
+.favBtn.saved{background:#c1daf4;color:#305e91;border-color:#87b2d9}
+.heroArt svg{filter:hue-rotate(48deg)}
+
+.heroArt svg{filter:none}
+.groupTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;padding:8px;background:#d1e4f5;border:1px solid #bdd5e9;border-radius:13px;width:fit-content}
+.groupTabs .chip{border-color:transparent;background:transparent}
+.groupTabs .chip.active{background:#386fa8;color:#f1f8ff}
+.profileEntry{border:1px solid #b3d0e4;transition:transform .18s ease}
+.profileEntry:hover{transform:scale(1.05)}
+.profileList{display:grid;gap:8px;margin-top:14px}
+.profileRow{display:flex;align-items:center;gap:10px;background:#d1e4f4;border:1px solid #bdd5e8;border-radius:10px;padding:9px}
+.profileRow .btn,.profileRow .tag{margin-left:auto}
+.profileForm{display:grid;gap:8px;margin-top:14px;max-width:420px}
+.profileForm .btn{justify-self:start}
+.singularityScene{width:min(390px,80vw);height:245px}
+.singularityScene:before,.singularityScene:after{inset:40px 18px 32px;border-color:#79a9d570}
+.singularityScene:after{inset:27px 35px 23px}
+.singularityScene svg{filter:drop-shadow(0 7px 12px #5685b343)}
+.heroArt svg{animation:singularityDrift 6s ease-in-out infinite}
+@keyframes singularityDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.heroArt svg{animation:none}.profileEntry:hover{transform:none}}
+.relationMap{margin-bottom:14px}
+.mapRow,.relationLine,.groupTerms{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mapRow{padding:9px 0;border-bottom:1px solid #bdd5e8;color:var(--muted);font-size:13px}
+.mapRow:last-child{border-bottom:0;padding-bottom:0}
+.conceptGroups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.groupCard{text-align:left}.groupCard.chosen,.flowStep.chosen{border-color:#77a8d4;background:#c8dff4}
+.groupTerms .tag{font-size:10px}
+.flowSteps{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.flowStep{border:1px solid #b9d2e7;background:#d8e9f7;border-radius:9px;padding:8px 11px;color:#315776}
+.flowStep span{font-size:11px;margin-right:6px;color:#527ca6}
+.relationLine{margin-top:12px}
+@media(max-width:850px){.conceptGroups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 18h8a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h7"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2l-6-9V3M7 15h10"/></symbol>
+<symbol id="net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m10.8 7.3-4.5 8.4m6.9-8.4 4.5 8.4M7.5 18h9"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 12v3h4v-3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><svg class="brandmark" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#b8d9f5"/><circle cx="22" cy="22" r="10" fill="#315b85"/><ellipse cx="22" cy="22" rx="19" ry="7" transform="rotate(-28 22 22)" fill="none" stroke="#5b94c7" stroke-width="3"/><circle cx="34" cy="11" r="2.4" fill="#356b9e"/></svg><div><strong>H-A奇点社区</strong><small>H-A SINGULARITY</small></div></div>
+<div class="navlabel">学习空间</div><nav class="nav" id="nav"></nav>
+<div class="sidebottom"><div class="sidebox"><strong>学习进度</strong><p id="sideProgress"></p><div class="bar"><div class="fill" id="sideFill"></div></div></div><div class="sidefoot">个人学习空间 · 本地保存</div></div>
+</aside>
+<main><header class="topbar"><div class="crumb">学习空间 <span>›</span> <b id="crumb">学习总览</b></div><button class="local profileEntry" data-action="go" data-value="profile"><span class="dot"></span><span id="profileName">个人档案</span></button></header><div class="content" id="content"></div></main>
+</div>
+<script>
+const stages=[
+ {name:'理解 AI',icon:'spark',desc:'建立正确认知，学会清晰提问。'},
+ {name:'掌握工具',icon:'tool',desc:'熟悉文档、表格与版本管理。'},
+ {name:'完成项目',icon:'lab',desc:'将任务拆解为可验证的交付。'},
+ {name:'独立协作',icon:'net',desc:'管理多步骤任务，持续改进。'}
+];
+const lessons=[
+ ['认识 AI、AGI 与 Agent',20,'解释常见概念，判断适合 AI 辅助的任务。','AI 是让机器完成感知、生成或推理等任务的技术领域。生成式 AI 可以生成文本、图像或代码。AGI 通常指具备广泛通用能力的人工智能，目前没有统一的判定标准。Agent 是能够围绕目标规划步骤并使用工具执行任务的系统，常以模型为核心。',['用自己的话解释 AI、AGI 和 Agent','找出一个适合辅助和一个需要人工判断的任务'],'哪个描述最符合 Agent？',['所有聊天机器人都拥有执行权限','能围绕目标使用工具执行步骤的系统','已经实现通用智能的模型'],1],
+ ['写出清晰的任务提示',25,'把模糊请求改写成可执行的任务说明。','提示可以包含目标、背景、输入、限制和输出格式。给出例子能减少歧义。复杂任务先让 AI 复述需求，再逐步细化。',['将“帮我写报告”改写为包含五项信息的提示','对比两次输出并记录差异'],'哪个信息最能帮助验收输出？',['提示越长越好','指定格式和验收标准','只要求发挥创造力'],1],
+ ['核验答案与引用',25,'识别不可靠的结论，独立验证关键事实。','模型可能生成看似合理的错误。对关键事实查阅原始资料，检查日期、出处与计算过程。代码要运行测试并解释结果。',['选一个 AI 回答中的事实查阅原始来源','记录验证结果或尚未解决的问题'],'AI 提供看似真实的引用，应该怎样做？',['直接引用','打开原始来源核对内容','只看标题'],1],
+ ['隐私与学术规范',20,'保护个人资料并遵守课程要求。','遵循课程和机构规定，明确允许的 AI 使用范围。避免上传个人信息、未公开的研究数据和他人的私密材料。对作业中的 AI 参与情况按要求披露。',['查看一门课程的 AI 使用规定','写一份不含敏感信息的练习输入'],'处理同学的个人资料前应先做什么？',['直接上传所有资料','检查授权并去除不必要的个人信息','让模型自行决定'],1],
+ ['用反馈迭代协作',25,'建立提问、检查、反馈、修改的循环。','先确定交付标准，审阅初稿后指出具体问题与依据。把修订范围说清楚，保留有效部分。记录一次迭代中的变化。',['让 AI 生成一个学习计划初稿','给出两条具体反馈并检查修订'],'有效反馈的特点是什么？',['只说再好一点','指出问题位置和期望变化','要求重复生成十次'],1],
+ ['文档与 Markdown',25,'用结构化文档记录过程和结论。','Word 或在线文档适合排版协作。Markdown 使用标题、列表和链接组织纯文本，常用于 README。用标题层级组织内容，并注明来源。',['写一份包含标题、列表和链接的 Markdown 文档','将内容整理成一页课程笔记'],'Markdown 中一级标题的常见写法是？',['# 标题','** 标题','<title>'],0],
+ ['表格与数据整理',30,'用 Excel 或在线表格整理并核查数据。','先统一列名、日期和单位，再使用排序、筛选、SUM、AVERAGE 等功能。让 AI 解释公式后，抽查原始数据和结果。',['建立包含日期、类别、金额的练习表','用公式计算合计并手工抽查三行'],'计算平均值常用哪个函数？',['SUM','AVERAGE','COUNT'],1],
+ ['Git 与版本记录',35,'理解本地版本管理并完成一次提交。','Git 在本地记录文件的版本历史。git init 初始化仓库，git status 查看状态，git add 选择暂存内容，git commit 创建提交。用 git diff 或 git diff --cached 检查修改。',['在练习目录初始化 Git 仓库','修改 README 后暂存并提交，查看 git log'],'Git 与 GitHub 的关系是？',['两者完全相同','Git 是版本控制工具，GitHub 是托管协作平台','GitHub 必须联网才能使用 Git'],1],
+ ['GitHub 与协作流程',35,'理解仓库、分支、提交和 Pull Request。','GitHub 可以托管 Git 仓库并提供协作功能。分支用于独立开展修改，Pull Request 用于讨论和合并变更。先在练习仓库中完成一次分支到合并的流程。',['创建练习仓库并添加 README','新建分支、提交修改并打开 Pull Request'],'Pull Request 的主要用途是？',['提议并讨论合并修改','替代所有本地文件','自动完成所有测试'],0],
+ ['编辑器与终端基础',30,'能在编辑器和终端中定位文件并运行练习。','VS Code 等编辑器提供文件导航和终端。使用 pwd 查看当前位置，cd 切换目录，列出文件后再执行项目说明中的命令。理解运行环境和依赖版本。',['用编辑器打开练习文件夹','在终端定位目录并运行一个简单程序'],'运行命令前应该先确认什么？',['当前目录和项目说明','编辑器主题','屏幕亮度'],0],
+ ['定义项目与验收标准',30,'把模糊想法变成可交付的小项目。','先写清目标用户、问题、范围和交付物。把大目标拆成小任务，每项任务设置可观察的验收条件。优先做最小可用版本。',['选择一个课程学习项目','写出三项可验证的验收标准'],'好的验收标准应当怎样？',['可以观察和验证','只写“效果很好”','越抽象越好'],0],
+ ['分工与任务拆解',30,'给人和 AI 分配清晰的任务与边界。','把任务拆成输入明确、结果可检查的小步骤。让 AI 辅助整理、起草或提出方案。人负责决策、验证和最终交付。用任务清单记录依赖关系。',['把项目拆成五个小任务','标注每项任务的负责人和验收方式'],'适合优先交给 AI 的任务是？',['没有边界的所有决策','输入清晰且结果可核查的初稿','未经授权处理私密数据'],1],
+ ['实现与审阅代码',40,'理解 AI 生成的代码并通过测试验证。','先阅读现有代码并说明预期行为，再请求小范围修改。检查差异、边界情况与错误处理。运行测试，尝试自己解释关键逻辑。非编程专业可用表格公式或文档修订练习同样的审阅流程。',['让 AI 为一个函数或表格公式提出建议','自己设计正常和边界输入的测试并运行'],'代码生成后最重要的下一步是？',['直接交付','审阅并运行测试','只检查格式'],1],
+ ['整理报告与演示',30,'将项目结果整理为可复现的报告。','报告说明问题、方案、证据、结果和局限。演示突出关键流程，使用真实数据。README 应包含运行步骤和已知问题。',['写出项目 README 的运行说明或复现步骤','制作三页包含结果与局限的演示'],'可复现的说明需要包含什么？',['仅展示最终截图','环境、步骤和输入说明','只写项目名称'],1],
+ ['项目复盘',25,'根据结果总结协作过程并改进。','比较目标与实际结果，记录失败原因、验证方法和下一步。统计人工修订和验证耗时，判断 AI 是否真正节省时间。',['记录一次有效协作和一次失败','写下下一次要改进的具体动作'],'衡量协作效率应考虑什么？',['只看生成速度','包含审阅和返工的总耗时','只看提示词数量'],1],
+ ['理解工具型 Agent',30,'区分聊天、工作流和可执行工具的 Agent。','聊天主要交换信息。工作流按预设步骤执行。Agent 可以根据任务状态选择下一步并调用获准使用的工具。明确权限、预算和人工确认点。',['画出一个三步任务流程','标出需要人工确认的节点'],'Agent 的工具权限应如何设置？',['默认给予所有权限','按任务需要授予并设置确认点','完全忽略权限'],1],
+ ['设计可复用工作流',35,'将稳定的协作步骤整理成模板。','重复任务可用输入模板、检查清单和输出格式减少沟通成本。先验证流程，再逐步自动化。为失败情况设置停止和人工处理步骤。',['制作一份每周学习总结模板','用两组不同输入验证模板'],'什么时候适合自动化？',['流程稳定且有验证方法时','需求完全不清楚时','任何任务都应立刻自动化'],0],
+ ['评估质量与成本',30,'用简单指标比较不同协作方式。','记录任务完成率、正确性、总耗时和费用。用相同输入比较方案，保留人工基线。质量不达标时调整流程或由人完成。',['选取三个同类任务记录耗时','比较人工与 AI 辅助的质量和成本'],'公平比较两种方案应使用什么？',['不同难度的任务','相同或相近的任务与标准','只选择成功案例'],1],
+ ['团队协作与交接',30,'让他人能理解任务状态与决策。','通过任务板、共享文档和版本记录明确责任。交接时说明已完成事项、待办、风险和资料位置。涉及 AI 的输出需要明确验证状态。',['建立含待办、进行中、完成的任务板','写一份包含验证状态的交接说明'],'交接说明最有用的是？',['只写已完成','说明状态、资料位置和待办','省略未解决问题'],1],
+ ['制定个人学习计划',25,'根据专业方向制定持续学习计划。','选择与专业相关的真实任务作为练习。每周安排学习、实践和复盘，依据作品与反馈调整目标。工具变化时优先保留可迁移的任务分析和验证能力。',['制定四周计划并写出每周作品','选定一项可衡量的进步指标'],'最能证明能力提升的是什么？',['收藏大量工具名称','可验证的作品与复盘记录','只看课程时长'],1]
+].map(([title,time,goal,read,task,quiz,opts,answer])=>({title,time,goal,read,task,quiz,opts,answer}));
+const terms=[
+ ['AI','人工智能','让机器完成感知、生成或推理等任务的技术领域。','生成一份课程笔记草稿。'],
+ ['AGI','通用人工智能','通常指具备广泛通用能力的人工智能，定义与判定标准仍有争议。','理解为研究目标与概念，避免将某个产品直接等同于 AGI。'],
+ ['Agent','智能体','围绕目标规划步骤并使用工具执行任务的系统。','在授权范围内整理文件并生成报告。'],
+ ['Git','版本控制','记录文件版本历史的工具，可以在本地使用。','为课程项目保存每次修改。'],
+ ['GitHub','协作平台','托管 Git 仓库并提供协作、讨论等功能的平台。','与同学通过 Pull Request 合并修改。'],
+ ['Prompt','任务提示','向模型提供的目标、背景、限制和输出要求。','要求按指定结构总结一篇文章。'],
+ ['Repository','仓库','保存项目文件和版本历史的空间。','为一个课程项目创建仓库。'],
+ ['Branch','分支','用于独立开展修改的版本线。','在新分支上编写项目说明。'],
+ ['Commit','提交','Git 中记录一次版本快照的操作与记录。','提交修订后的 README。'],
+ ['Pull Request','合并请求','在协作平台上提议并讨论合并变更的请求。','请同学审阅一个功能修改。'],
+ ['Markdown','轻量标记语言','用简单文本符号表达标题、列表和链接。','编写项目 README。'],
+ ['LLM','大语言模型','通过大量文本训练、能够处理和生成语言的模型。','辅助解释一段程序。']
+];
+const toolsList=[
+ ['Word / WPS','文档','撰写报告、协作修订和排版。','https://www.microsoft.com/microsoft-365/word'],
+ ['Excel / WPS 表格','表格','整理数据、使用公式和制作图表。','https://support.microsoft.com/excel'],
+ ['PowerPoint / WPS 演示','演示','组织项目汇报与课堂展示。','https://www.microsoft.com/microsoft-365/powerpoint'],
+ ['Git','开发','在本地记录版本和检查变更。','https://git-scm.com/book/en/v2'],
+ ['GitHub','开发','托管仓库、协作讨论与合并请求。','https://docs.github.com/en/get-started/using-github/hello-world'],
+ ['VS Code','开发','编辑文件、运行终端和查看修改。','https://code.visualstudio.com/docs'],
+ ['Markdown','文档','编写轻量项目说明与学习笔记。','https://www.markdownguide.org/basic-syntax/'],
+ ['GitHub Issues','协作','记录任务、讨论进度和分配负责人。','https://docs.github.com/en/issues']
+];
+const workshops=[
+ ['课程知识整理','通用学习','将课堂笔记整理成可核查的复习资料。',['准备去除个人信息的课堂笔记','让 AI 按主题整理并标注不确定处','对照教材核实，编写自测题'],'请根据以下课堂笔记整理复习提纲。按主题列出核心概念、例子和待核实问题。只使用提供的材料，标注对应段落。输出 Markdown。笔记如下：\n[粘贴笔记]'],
+ ['学习时间分析','办公协作','用表格分析一周的学习时间。',['整理日期、科目和分钟数','请 AI 建议汇总公式并自行核算','制作图表并写出两条观察'],'我有一份学习记录表，列为日期、科目、分钟数。请给出按科目汇总的 Excel 公式或数据透视表步骤，并说明如何检查合计。不要编造数据。'],
+ ['课程小程序','计算机实践','从需求到测试完成一个小型项目。',['定义待办清单程序的功能','用 Git 分支记录实现并审阅修改','运行测试并编写 README'],'请协助设计一个课程待办清单程序。需求包括新增、完成、筛选任务。先给出最小实现计划和验收测试，等我确认后再逐步实现，并解释每次修改。'],
+ ['小组汇报','团队协作','把资料整理为有证据的演示。',['明确听众和汇报时长','根据可靠资料形成演示提纲','核对引用并排练汇报'],'请根据这些已核实的资料，为五分钟小组汇报拟定六页提纲。每页包含标题、关键论点和证据出处。缺失的证据请标记待核实。\n[资料]']
+];
+
+</script>
+<script>
+const tracks={
+ '计算机专业':{project:'课程待办清单',deliver:'一个能新增、完成和筛选任务的小程序',practice:'用 Git 保存代码，运行三个测试并写 README。',work:2},
+ '文科与社科':{project:'课程阅读简报',deliver:'一页有出处的阅读简报',practice:'核对三条原文出处，整理观点与证据。',work:0},
+ '商科与管理':{project:'校园活动预算',deliver:'一份含公式和图表的预算表',practice:'检查合计与单价，写出两条数据观察。',work:1},
+ '理工与科研':{project:'实验数据小结',deliver:'一份包含单位、图表和局限的实验小结',practice:'检查原始数据和计算，记录异常值的处理。',work:1},
+ '通用学习':{project:'小组课程汇报',deliver:'六页以内的课程汇报',practice:'核对引用，排练五分钟并修改一轮。',work:3}
+};
+function guideResource(i){
+ const links={
+  0:['区分概念','先阅读本课并尝试举例，之后可回看概念速查。',''],
+  5:['Markdown 基础','需要写项目说明时，先练习标题、列表和链接。','https://www.markdownguide.org/basic-syntax/'],
+  6:['Excel 使用帮助','需要查找公式和图表时，可按功能查阅。','https://support.microsoft.com/excel'],
+  7:['Git 入门','只需先掌握本地提交和查看历史。','https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git'],
+  8:['GitHub Hello World','跟着练习创建分支和合并请求。','https://docs.github.com/en/get-started/using-github/hello-world'],
+  9:['VS Code 文档','先学打开文件夹和使用集成终端。','https://code.visualstudio.com/docs'],
+  15:['进一步阅读','如果想拓展计算机学习方向，可按兴趣查阅 CS自学指南。当前课程无需完成其中的进阶内容。','https://csdiy.wiki/']
+ };
+ if(!links[i])return '';
+ const [title,desc,url]=links[i];
+ return '<details class="resource"><summary>需要时再看 · '+title+'</summary><p>'+desc+'</p>'+(url?'<a href="'+url+'" target="_blank" rel="noopener noreferrer">打开学习资源 ↗</a>':'')+'</details>';
+}
+function guidedHome(){
+ let n=nextLesson(),l=lessons[n],started=state.done.length>0;
+ content.innerHTML='<section class="hero"><div class="heroText"><span class="eyebrow">AI COLLABORATION LAB</span><h1>从会用 AI，<br>到与 AI <em>高效协作</em></h1><p>给大学生的轻量实践路线。每次学一个知识点，完成一个小练习。</p><div class="actions">'+btn(started?'继续学习 →':'先做起点测评 →',started?'lesson':'go',started?n:'assess','btn primary')+btn('探索 AI 传送门','go','portals','btn ghost')+'</div></div>'+art()+'</section>'+
+ '<section class="section"><div class="sectionhead"><div><h2>今天从哪里开始</h2><p>先选一件小事，完成后再继续。</p></div></div><div class="startgrid">'+
+ '<article class="panel startcard"><span class="tag">推荐 · '+l.time+' 分钟</span><h3>'+l.title+'</h3><p>'+l.goal+'</p>'+btn('进入课程 →','lesson',n,'linkbtn')+'</article>'+
+ '<article class="panel startcard"><span class="tag blue">按时间安排</span><h3>我的四周计划</h3><p>选择专业方向和每周时间，获得四个小交付。</p>'+btn('制定计划 →','go','plan','linkbtn')+'</article>'+
+ '<article class="panel startcard"><span class="tag orange">动手实践</span><h3>做一个小项目</h3><p>用现成模板练习提问、核验和交付。</p>'+btn('进入实战工坊 →','recommended','','linkbtn')+'</article></div></section>'+
+ '<section class="section"><div class="sectionhead"><div><h2>你的学习路线</h2><p>四个阶段，20 节短课。可以按需跳转。</p></div>'+btn('全部课程 →','allRoute','','linkbtn')+'</div><div class="stagegrid">'+stageCards()+'</div></section>'+
+ '<section class="section"><div class="sectionhead"><div><h2>遇到术语时</h2><p>先了解常见词的用途，需要时再深入。</p></div>'+btn('全部概念 →','go','terms','linkbtn')+'</div><div class="quickterms">'+terms.slice(0,5).map((t,i)=>termRow(t,i)).join('')+'</div></section>'+
+ '<div class="footer" id="storageNotice">学习进度保存在当前浏览器 · 每节课包含练习和自测</div>';
+}
+function planPage(){
+ let track=tracks[state.track]||tracks['计算机专业'];
+ let weeks=[
+  ['理解与提问','掌握 AI、AGI、Agent 的区别，练习写任务提示。',[0,1,2],'一份经过核验的学习提纲'],
+  ['工具入门','选择项目需要的文档、表格或版本管理工具。',state.track==='计算机专业'?[5,7,8]:[5,6,9],'一份可复用的项目说明或数据表'],
+  ['完成小项目','围绕自己的专业完成一个可检查的作品。',[10,11,13],track.deliver],
+  ['复盘与交接','检查结果、记录耗时，让同学能够复现。',[14,16,18],'一份交接说明和改进记录']
+ ];
+ content.innerHTML='<div class="pagehead"><h1>我的四周计划</h1><p>每周只聚焦一个小成果。时间是建议值，可以按课程安排调整。</p></div>'+
+ '<div class="panel planSettings"><label>专业方向<select class="field" id="planTrack">'+Object.keys(tracks).map(t=>'<option '+(t===state.track?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>每周可用时间<select class="field" id="planBudget">'+[30,60,120].map(t=>'<option value="'+t+'" '+(t===state.budget?'selected':'')+'>'+t+' 分钟</option>').join('')+'</select></label></div>'+
+ '<div class="callout"><b>你的练习项目 · '+track.project+'</b><br>'+track.practice+'</div>'+
+ '<div class="planList">'+weeks.map(([title,desc,ids,deliver],i)=>
+ '<article class="panel planWeek"><div class="weekHead"><span class="tile t'+i+'">0'+(i+1)+'</span><div><div class="lessonLabel">第 '+(i+1)+' 周 · 建议 '+state.budget+' 分钟</div><h3>'+title+'</h3></div></div>'+
+ '<p>'+desc+'</p><div class="callout"><b>本周成果</b><br>'+deliver+'</div>'+
+ '<div class="actions">'+btn('学习 '+lessons[ids[0]].title+' →','lesson',ids[0],'btn primary')+'</div>'+
+ '<details><summary>可选延伸课程</summary><div class="actions">'+ids.slice(1).map(n=>btn(lessons[n].title,'lesson',n)).join('')+'</div></details>'+
+ '<label class="noteLabel">我的成果记录<textarea class="field weekNote" data-note="'+i+'" placeholder="写下作品位置、验证结果或遇到的问题">'+esc((state.notes||{})[state.track+'-'+i]||'')+'</textarea></label>'+
+ '<label class="check"><input type="checkbox" data-week="'+i+'" '+((state.weeks||[]).includes(i)?'checked':'')+'>本周成果已完成</label></article>').join('')+'</div>'+
+ '<div class="footer">时间不足时可将课程分两次完成。记录和勾选保存在当前浏览器。</div>';
+}
+
+</script>
+<script>
+const aiPortals=[
+ ['ChatGPT','综合学习','OpenAI','概念讲解、写作提纲与代码思路。','试着让它用生活例子解释递归。','https://chatgpt.com/','#b8efd7','#30977d','✳'],
+ ['Claude','写作阅读','Anthropic','长文梳理、写作修订与代码讨论。','试着请它指出一段论证中缺少的证据。','https://claude.ai/','#f9d7be','#ba704a','✺'],
+ ['Gemini','综合学习','Google','多模态问答、资料整理与学习辅助。','试着让它为一张课程图表提出自测问题。','https://gemini.google.com/app','#c8d9ff','#6575d4','✦'],
+ ['DeepSeek','编程练习','DeepSeek','数学推理、代码解释与思路讨论。','试着让它逐步解释一个循环的执行过程。','https://chat.deepseek.com/','#b9e2fa','#3d83ca','◇'],
+ ['Kimi','写作阅读','Moonshot AI','阅读材料、整理提纲与提取要点。','试着用公开课程材料生成复习提纲。','https://www.kimi.com/','#d9c8ff','#8264c7','☾'],
+ ['豆包','综合学习','字节跳动','日常问答、表达练习与内容构思。','试着让它模拟英语课堂对话。','https://www.doubao.com/chat/','#ffd1df','#c6618c','●'],
+ ['通义千问','编程练习','Qwen','代码示例、文本整理与知识问答。','试着让它解释一个 Python 列表操作。','https://chat.qwen.ai/','#e2d3ff','#855cc8','⬡'],
+ ['Perplexity','资料检索','Perplexity','查找资料线索并查看引用来源。','试着搜索一个课程主题并打开原始来源。','https://www.perplexity.ai/','#bcece9','#328e92','✧'],
+ ['Copilot','综合学习','Microsoft','问答、资料整理与办公思路辅助。','试着让它为小组汇报拟定结构。','https://copilot.com/','#ffdfb7','#b37a38','◈']
+];
+let portalFilter='全部';
+function portalArt(i,p){
+ let a=p[6],b=p[7];
+ return '<div class="portalArt" style="--portal-a:'+a+';--portal-b:'+b+'"><svg viewBox="0 0 200 112" aria-hidden="true">'+
+ '<defs><radialGradient id="glow'+i+'"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'" stop-opacity=".08"/></radialGradient><linearGradient id="ring'+i+'" x2="1" y2="1"><stop stop-color="'+b+'"/><stop offset=".5" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs>'+
+ '<ellipse cx="100" cy="57" rx="79" ry="50" fill="url(#glow'+i+')"/>'+
+ '<g transform="translate(100 55) rotate('+(-18+i*5)+')"><ellipse rx="69" ry="24" fill="none" stroke="'+b+'" stroke-opacity=".55" stroke-width="1.2"/><ellipse rx="59" ry="34" fill="none" stroke="'+b+'" stroke-opacity=".35" stroke-dasharray="3 4"/></g>'+
+ '<circle cx="100" cy="55" r="32" fill="'+a+'" stroke="url(#ring'+i+')" stroke-width="5"/><circle cx="100" cy="55" r="25" fill="#ffffff" fill-opacity=".48" stroke="'+b+'" stroke-opacity=".45"/>'+
+ '<text x="100" y="66" text-anchor="middle" font-family="Segoe UI Symbol,Segoe UI,sans-serif" font-size="31" fill="'+b+'">'+p[8]+'</text>'+
+ '<g fill="'+b+'"><circle cx="39" cy="39" r="3"/><circle cx="156" cy="76" r="3.5"/><path d="m149 15 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path d="m48 79 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/></g></svg></div>';
+}
+function portalPage(){
+ let filters=['全部','综合学习','写作阅读','编程练习','资料检索','我的收藏'];
+ let fav=state.favorites||[];
+ let cards=aiPortals.map((p,i)=>({p,i})).filter(({p})=>portalFilter==='全部'||(portalFilter==='我的收藏'?fav.includes(p[0]):p[1]===portalFilter));
+ content.innerHTML='<section class="portalBanner"><span class="tag">AI 工具导航</span><h1>AI 传送门</h1><p>按学习任务选择一个助手，打开官方网页开始练习。每张卡片都附有一个入门尝试。</p></section>'+
+ '<div class="filters portalFilters">'+filters.map(t=>btn(t,'portalFilter',t,'chip '+(portalFilter===t?'active':''))).join('')+'</div>'+
+ '<div class="portalGrid">'+cards.map(({p,i})=>'<article class="portalCard">'+portalArt(i,p)+
+ '<div class="portalBody"><div class="portalTitle"><div><div class="portalOrg">'+p[2]+'</div><h3>'+p[0]+'</h3></div>'+
+ '<button class="favBtn '+(fav.includes(p[0])?'saved':'')+'" data-action="favorite" data-value="'+p[0]+'" aria-label="'+(fav.includes(p[0])?'取消收藏':'收藏')+' '+p[0]+'" aria-pressed="'+fav.includes(p[0])+'">'+(fav.includes(p[0])?'★':'☆')+'</button></div>'+
+ '<span class="tag">'+p[1]+'</span><p>'+p[3]+'</p><div class="portalTry">'+p[4]+'</div><a class="btn portalLink" href="'+p[5]+'" target="_blank" rel="noopener noreferrer">打开官方网页 ↗</a></div></article>').join('')+'</div>'+
+ (cards.length?'':'<div class="panel">还没有收藏。切换到全部，点击星标收藏常用助手。</div>')+
+ '<div class="footer">各产品的登录要求、费用和地区可用性以官方页面为准。提交材料前请检查隐私与课程规定。</div>';
+}
+
+</script>
+<script>
+// Local learning profiles for this browser.
+const profileStore=(()=>{
+ const memory={};
+ function get(k){try{return localStorage.getItem(k)}catch(e){return memory[k]||null}}
+ function put(k,v){memory[k]=v;try{localStorage.setItem(k,v);return true}catch(e){return false}}
+ function readJson(k,fallback){try{let v=JSON.parse(get(k));return v??fallback}catch(e){return fallback}}
+ const listKey='ha-community-profiles-v1',activeKey='ha-community-active-v1';
+ let active=get(activeKey)||'';
+ function list(){let a=readJson(listKey,[]);return Array.isArray(a)?a:[]}
+ function key(id){return id?'ha-community-progress-v1:'+encodeURIComponent(id):'collab-hub-v1'}
+ return {
+  current:()=>active,
+  list,
+  read:()=>readJson(key(active),null),
+  write:data=>put(key(active),JSON.stringify(data)),
+  create:id=>{
+   let names=list();
+   if(names.includes(id))return false;
+   put(listKey,JSON.stringify([...names,id]));
+   active=id;put(activeKey,active);return true;
+  },
+  select:id=>{
+   if(id&&!list().includes(id))return false;
+   active=id;put(activeKey,active);return true;
+  }
+ };
+})();
+function profilePage(){
+ let current=profileStore.current(),names=['',...profileStore.list()];
+ content.innerHTML='<div class="pagehead"><h1>个人学习档案</h1><p>为不同学习者分别保存进度，档案仅保存在当前浏览器。</p></div>'+
+ '<div class="detail stack"><section class="panel"><h3>切换档案</h3><p>当前使用 '+esc(current||'访客档案')+'。</p><div class="profileList">'+
+ names.map(id=>'<div class="profileRow"><span class="letter">'+esc((id||'访').slice(0,2))+'</span><b>'+esc(id||'访客档案')+'</b>'+
+ (id===current?'<span class="tag">使用中</span>':btn('切换','profileSwitch',id))+'</div>').join('')+'</div></section>'+
+ '<section class="panel"><h3>创建个人档案</h3><p>输入一个易记的学习 ID，例如 student01。</p><form id="profileForm" class="profileForm"><label for="newProfile">学习 ID</label><input class="field" id="newProfile" name="profile" maxlength="24" minlength="2" required autocomplete="off" placeholder="输入学习 ID"><label class="check"><input type="checkbox" id="copyProgress" '+(state.done.length?'checked':'')+'>复制当前档案的进度和记录</label><button class="btn primary" type="submit">创建并使用</button></form><p class="notice" id="profileNotice" aria-live="polite"></p></section>'+
+ '<div class="callout">本机档案无需密码。使用同一浏览器的人可以切换档案。清除浏览器数据后，本地进度可能丢失。微信扫码和跨设备登录需要接入服务端账号系统。</div></div>';
+}
+
+</script>
+<script>
+function singularityArt(prefix){
+ return '<svg viewBox="0 0 390 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+ '<defs><radialGradient id="'+prefix+'halo"><stop stop-color="#91c7ff" stop-opacity=".7"/><stop offset="1" stop-color="#91c7ff" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="'+prefix+'core" cx=".35" cy=".25"><stop stop-color="#527fae"/><stop offset=".55" stop-color="#263f65"/><stop offset="1" stop-color="#192b48"/></radialGradient>'+
+ '<linearGradient id="'+prefix+'ring"><stop stop-color="#649de0"/><stop offset=".35" stop-color="#a4e6f3"/><stop offset=".65" stop-color="#d1c7ff"/><stop offset="1" stop-color="#6a9ee1"/></linearGradient></defs>'+
+ '<ellipse cx="195" cy="140" rx="165" ry="115" fill="url(#'+prefix+'halo)"/>'+
+ '<g transform="rotate(-22 195 140)"><ellipse cx="195" cy="140" rx="158" ry="58" fill="none" stroke="#6d9dc9" stroke-width="1.2" stroke-dasharray="4 5"/>'+
+ '<ellipse cx="195" cy="140" rx="140" ry="43" fill="none" stroke="url(#'+prefix+'ring)" stroke-width="8"/>'+
+ '<ellipse cx="195" cy="140" rx="128" ry="35" fill="none" stroke="#a7d6f6" stroke-width="2.5"/></g>'+
+ '<circle cx="195" cy="140" r="54" fill="url(#'+prefix+'core)" stroke="#6996c2" stroke-width="2"/>'+
+ '<text x="195" y="149" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="26" font-weight="700" fill="#d4eaff">H-A</text>'+
+ '<g transform="rotate(-22 195 140)" fill="none" stroke-linecap="round"><path d="M55 140 A140 43 0 0 0 335 140" stroke="url(#'+prefix+'ring)" stroke-width="8"/>'+
+ '<path d="M67 140 A128 35 0 0 0 323 140" stroke="#b6e5fa" stroke-width="2.5"/></g>'+
+ '<g fill="#6098ce"><circle cx="50" cy="177" r="4"/><circle cx="314" cy="71" r="4"/><circle cx="92" cy="86" r="2.5"/><path d="m291 205 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m78 49 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g></svg>';
+}
+
+</script>
+<script>
+const conceptGroups=[
+ ['智能与能力','AI 包含多种技术。LLM 是其中一类模型，AGI 是对广泛通用能力的设想与研究目标。',[0,11,1]],
+ ['交互与执行','Prompt 传达任务要求。Agent 可以借助模型和工具，按目标选择步骤。',[5,2]],
+ ['版本与协作','Git 在本地记录版本，GitHub 托管 Git 仓库并支持协作。',[3,4,6,7,8,9]],
+ ['项目说明','Markdown 常用于 README，帮助团队理解如何使用项目。',[10]]
+];
+const projectSteps=[
+ ['明确需求','人 + AI','人确定课程待办清单的范围，AI 帮忙列出新增、完成、筛选三个需求。','需求清单','人检查需求是否符合课程要求。',[0,5]],
+ ['拆解任务','人 + Agent','在允许使用工具的环境中，Agent 根据任务计划逐步编辑练习文件。人确认每步范围。','任务计划与代码草稿','没有 Agent 时，也可以手动执行 AI 建议的步骤。',[2,5]],
+ ['保存版本','Git','在本地检查改动，将一个可运行的版本提交到 Git。','一次本地提交','Git 负责版本历史，模型本身不负责保存版本。',[3,6,8]],
+ ['协作讨论','GitHub','把练习仓库推送到 GitHub，使用分支和 Pull Request 请同学讨论修改。','合并请求与反馈','GitHub 托管仓库并提供协作页面，Git 负责版本记录。',[4,7,9]],
+ ['验证交付','人 + AI + Git','人运行新增、完成和筛选测试。AI 可以建议测试用例，Git 记录修订。','测试结果与 README','最终验收由人判断，用 Markdown 写清运行步骤。',[10,5,3]]
+];
+let conceptMode='关系导读',conceptFocus=0,flowIndex=0;
+function conceptTabs(){
+ return '<div class="filters">'+['关系导读','项目分工','术语词典'].map(m=>btn(m,'conceptMode',m,'chip '+(conceptMode===m?'active':''))).join('')+'</div>';
+}
+function conceptGuide(){
+ let g=conceptGroups[conceptFocus];
+ return '<section class="panel relationMap"><h3>一张图看懂关系</h3><div class="mapRow">'+btn('AI','term',0,'chip')+'<span>包含</span>'+btn('LLM','term',11,'chip')+'<span>可作为模型供</span>'+btn('Agent','term',2,'chip')+'<span>使用工具执行任务</span></div>'+
+ '<div class="mapRow">'+btn('Prompt','term',5,'chip')+'<span>向模型传达任务要求</span>'+btn('AGI','term',1,'chip')+'<span>描述通用能力目标，项目无需等待它实现</span></div>'+
+ '<div class="mapRow">'+btn('Git','term',3,'chip')+'<span>记录版本，由</span>'+btn('GitHub','term',4,'chip')+'<span>托管仓库并支持协作</span></div></section>'+
+ '<div class="conceptGroups">'+conceptGroups.map(([title,desc,ids],i)=>'<button class="panel groupCard '+(i===conceptFocus?'chosen':'')+'" data-action="conceptGroup" data-value="'+i+'"><span class="lessonLabel">0'+(i+1)+'</span><h3>'+title+'</h3><div class="groupTerms">'+ids.map(n=>'<span class="tag">'+esc(terms[n][0])+'</span>').join('')+'</div></button>').join('')+'</div>'+
+ '<section class="panel section"><div class="lessonLabel">关系解释</div><h3>'+g[0]+'</h3><p>'+g[1]+'</p><div class="relationLine">'+g[2].map(n=>btn(esc(terms[n][0])+' ›','term',n,'chip')).join('')+'</div></section>'+
+ '<section class="section panel"><h3>这些术语怎样一起工作？</h3><p>用“课程待办清单”项目，看需求、AI 协作、版本记录和团队交付的完整过程。</p><div class="meta"><span class="pill">5 个步骤</span><span class="pill">入门项目</span></div>'+btn('查看项目分工 →','conceptMode','项目分工','btn primary')+'</section>';
+}
+function conceptFlow(){
+ let s=projectSteps[flowIndex];
+ return '<div class="panel"><div class="lessonLabel">示例项目</div><h3>课程待办清单</h3><p>目标是做一个能新增、完成和筛选任务的小程序。</p>'+
+ '<div class="flowSteps">'+projectSteps.map((x,i)=>'<button class="flowStep '+(i===flowIndex?'chosen':'')+'" data-action="flowStep" data-value="'+i+'"><span>0'+(i+1)+'</span>'+x[0]+'</button>').join('')+'</div>'+
+ '<div class="callout"><b>第 '+(flowIndex+1)+' 步 · '+s[1]+'</b><br>'+s[2]+'</div>'+
+ '<h3>本步交付</h3><p>'+s[3]+'</p><h3>分工提醒</h3><p>'+s[4]+'</p><div class="relationLine">'+s[5].map(n=>btn(esc(terms[n][0])+' ›','term',n,'chip')).join('')+'</div>'+
+ '<div class="actions" style="margin-top:14px">'+(flowIndex>0?btn('← 上一步','flowStep',flowIndex-1):'')+(flowIndex<4?btn('下一步 →','flowStep',flowIndex+1,'btn primary'):btn('进入实战工坊 →','go','workshop','btn primary'))+'</div></div>';
+}
+
+</script>
+<script>
+const icon=n=>'<svg class="ico" aria-hidden="true"><use href="#'+n+'"></use></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const navItems=[['home','grid','学习总览'],['route','book','学习路线'],['workshop','lab','实战工坊'],['resources','tool','学习资源']];
+const defaults=()=>({done:[],checks:{},track:'计算机专业',budget:30,notes:{},weeks:[],favorites:[]});
+function loadState(){let saved=profileStore.read();return saved&&Array.isArray(saved.done)?{...defaults(),...saved}:defaults()}
+let state=loadState();
+function save(){if(!profileStore.write(state)){let n=document.getElementById('storageNotice');if(n)n.textContent='浏览器无法保存进度，本次打开期间仍可学习。'}}
+let view='home',selected=0,stageFilter=-1,termQuery='',termIndex=0,toolFilter='全部',workshopIndex=0,assessment=[];
+const content=document.getElementById('content');
+const btn=(label,action,value='',cls='btn')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+esc(value)+'">'+label+'</button>';
+function updateNav(){
+ let group=['route','plan','assess','lesson'].includes(view)?'route':['resources','portals','terms','termDetail','tools'].includes(view)?'resources':view;
+ document.getElementById('nav').innerHTML=navItems.map(([id,i,n])=>'<button class="'+(group===id?'active':'')+'" data-action="go" data-value="'+id+'">'+icon(i)+n+'</button>').join('');
+ let names={lesson:'课程学习',termDetail:'概念详情',plan:'四周计划',assess:'起点测评',portals:'AI 传送门',terms:'概念速查',tools:'工具清单',profile:'个人档案',resources:'学习资源'};
+ document.getElementById('crumb').textContent=names[view]||navItems.find(x=>x[0]===view)?.[2]||'学习总览';
+ document.getElementById('profileName').textContent=profileStore.current()||'个人档案';
+ document.getElementById('sideProgress').textContent='已完成 '+state.done.length+' / '+lessons.length+' 节';
+ document.getElementById('sideFill').style.width=(state.done.length/lessons.length*100)+'%';
+}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function nextLesson(){let i=lessons.findIndex((_,n)=>!state.done.includes(n));return i<0?0:i}
+function openLesson(i){selected=i;go('lesson')}
+function stageCards(){return stages.map((s,i)=>{
+ let count=state.done.filter(n=>Math.floor(n/5)===i).length;
+ return '<button class="stage '+(Math.floor(nextLesson()/5)===i?'current':'')+'" data-action="stage" data-value="'+i+'"><div class="stageTop"><span class="tile t'+i+'">'+icon(s.icon)+'</span><span class="num">0'+(i+1)+'</span></div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="stagefoot"><span>'+count+' / 5 节</span><span>'+count*20+'%</span></div><div class="bar"><div class="fill" style="width:'+count*20+'%"></div></div></button>';
+}).join('')}
+function art(){return '<div class="heroArt">'+singularityArt('hero')+'</div>'}
+function termRow(t,i){return '<button class="concept" data-action="term" data-value="'+i+'"><span class="letter">'+esc(t[0].slice(0,2).toUpperCase())+'</span><span><b>'+esc(t[0])+'</b><small>'+esc(t[1])+'</small></span><span class="arrow">›</span></button>'}
+function route(){
+ content.innerHTML='<div class="pagehead"><h1>学习路线</h1><p>按阶段学习，或直接进入你需要的课程。每节课包含知识、练习和自测。</p></div><div class="stagegrid">'+stageCards()+'</div><section class="section"><div class="filters">'+['全部',...stages.map(s=>s.name)].map((s,i)=>btn(s,'filter',i-1,'chip '+(stageFilter===i-1?'active':''))).join('')+'</div><div class="stack">'+lessons.map((l,i)=>{
+ if(stageFilter!==-1&&Math.floor(i/5)!==stageFilter)return '';
+ return '<article class="panel lessonItem"><div class="tile t'+Math.floor(i/5)+'">'+(state.done.includes(i)?icon('check'):String(i+1).padStart(2,'0'))+'</div><div><div class="lessonLabel">'+stages[Math.floor(i/5)].name+' · '+l.time+' 分钟</div><h3>'+l.title+'</h3><p>'+l.goal+'</p></div>'+btn((state.done.includes(i)?'复习':'学习')+' →','lesson',i)+'</article>';
+ }).join('')+'</div></section><div class="footer">'+btn('重置本地进度','reset','','linkbtn')+'</div>';
+}
+function lesson(){
+ let l=lessons[selected],i=selected,checked=state.checks[i]||[];
+ content.innerHTML='<div class="detail">'+btn('← 返回学习路线','allRoute','','linkbtn')+'<article class="panel"><div class="lessonLabel">'+stages[Math.floor(i/5)].name+' · 第 '+(i+1)+' 节</div><h2>'+l.title+'</h2><div class="meta"><span class="pill">约 '+l.time+' 分钟</span><span class="pill">'+(state.done.includes(i)?'已完成':'学习中')+'</span></div><div class="callout"><b>学习目标</b><br>'+l.goal+'</div><h3>知识讲解</h3><p>'+esc(l.read)+'</p>'+lessonExtra(i)+'<h3>动手练习</h3><div class="checklist">'+l.task.map((t,k)=>'<label class="check"><input type="checkbox" data-check="'+k+'" '+(checked.includes(k)?'checked':'')+'>'+esc(t)+'</label>').join('')+'</div><h3>知识自测</h3><p>'+l.quiz+'</p>'+l.opts.map((o,k)=>'<label class="quizopt"><input type="radio" name="quiz" value="'+k+'">'+String.fromCharCode(65+k)+'. '+esc(o)+'</label>').join('')+'<div class="notice" id="quizNotice" aria-live="polite"></div><div class="actions">'+btn('检查并完成课程','finish','','btn primary')+(i<19?btn('下一节 →','lesson',i+1):'')+'</div></article></div>';
+}
+function lessonExtra(i){
+ const extra={
+ 1:'<pre class="template">目标：为大一课程整理复习提纲\n背景：下周考试，重点是数组与函数\n输入：[粘贴课堂笔记]\n限制：只依据笔记，标记不确定处\n输出：三级标题、例题与五道自测题</pre>',
+ 7:'<pre class="template"># 在练习文件夹中操作，先创建 README.md\ngit init\ngit status\ngit add README.md\ngit diff --cached\ngit commit -m "Add learning notes"\ngit log --oneline</pre><p>首次提交可能需要设置本仓库的姓名和邮箱。参考 <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Git 官方教材</a>。</p>',
+ 8:'<div class="callout">入门顺序：创建仓库 → 新建分支 → 修改 README → 提交 → 打开 Pull Request → 合并。<br><a href="https://docs.github.com/en/get-started/using-github/hello-world" target="_blank" rel="noopener">跟随 GitHub 官方 Hello World 练习 ↗</a></div>',
+ 10:'<pre class="template">目标用户：同班同学\n交付物：课程待办清单\n验收：能新增、完成并筛选任务\n验证：用三组任务测试每个操作</pre>'
+ };
+ return (extra[i]||'')+guideResource(i);
+}
+const assessmentItems=[
+ ['能解释 AI、AGI 和 Agent 的区别吗？',0],
+ ['能写出包含背景、限制和验收标准的提示吗？',1],
+ ['能独立核对 AI 输出的事实与引用吗？',2],
+ ['能用表格公式汇总数据吗？',6],
+ ['能用 Git 提交并在 GitHub 发起合并请求吗？',7],
+ ['能把项目拆解并验证最终结果吗？',10],
+ ['能设计带人工确认点的 Agent 工作流程吗？',15]
+];
+function assess(){
+ let result=assessment.length===assessmentItems.length;
+ let suggested=assessmentItems.filter((x,i)=>assessment[i]==='需要练习').map(x=>x[1]);
+ content.innerHTML='<div class="pagehead"><h1>起点测评</h1><p>根据你目前能独立完成的任务选择答案，生成学习建议。测评结果仅用于本次路线推荐。</p></div><div class="detail panel">'+assessmentItems.map(([q],i)=>'<div style="margin-bottom:16px"><b>'+(i+1)+'. '+q+'</b><div class="actions" style="margin-top:8px">'+['可以独立完成','需要练习'].map(a=>'<button class="chip '+(assessment[i]===a?'active':'')+'" data-action="assessAnswer" data-value="'+i+'|'+a+'">'+a+'</button>').join('')+'</div></div>').join('')+'<div class="notice">'+assessment.length+' / '+assessmentItems.length+' 已回答</div>'+btn('查看学习建议','assessResult','','btn primary')+'<div id="assessmentResult"></div></div>';
+}
+function finish(){
+ let l=lessons[selected],r=document.querySelector('input[name="quiz"]:checked'),msg=document.getElementById('quizNotice');
+ if(!r){msg.textContent='请先选择自测答案。';return}
+ if(+r.value!==l.answer){msg.textContent='答案还不正确，请回看知识讲解后重试。';return}
+ if((state.checks[selected]||[]).length<l.task.length){msg.textContent='自测正确。请完成并勾选练习。';return}
+ if(!state.done.includes(selected))state.done.push(selected);
+ save();updateNav();msg.textContent='课程已完成，进度已记录。';
+}
+function termsPage(){
+ content.innerHTML='<div class="pagehead"><h1>概念速查</h1><p>理解术语之间的关系，看看它们如何参与一个项目。</p></div>'+conceptTabs();
+ if(conceptMode==='关系导读'){content.innerHTML+=conceptGuide();return}
+ if(conceptMode==='项目分工'){content.innerHTML+=conceptFlow();return}
+ content.innerHTML+='<input class="field search" id="termSearch" aria-label="搜索概念" placeholder="搜索 AI、Git、Agent 等概念" value="'+esc(termQuery)+'"><div class="panel" id="termList"></div>';drawTerms();
+}
+function drawTerms(){let q=termQuery.toLowerCase();document.getElementById('termList').innerHTML=terms.map((t,i)=>t.join(' ').toLowerCase().includes(q)?termRow(t,i):'').join('')||'<p>没有找到匹配概念，请尝试其他关键词。</p>'}
+function termDetail(){
+ let t=terms[termIndex];
+ content.innerHTML='<div class="detail">'+btn('← 返回概念图谱','go','terms','linkbtn')+'<article class="panel"><div class="lessonLabel">概念解释</div><h2>'+esc(t[0])+' · '+esc(t[1])+'</h2><p>'+esc(t[2])+'</p><div class="callout"><b>应用示例</b><br>'+esc(t[3])+'</div><h3>相关课程</h3>'+lessons.map((l,i)=>l.title.toLowerCase().includes(t[0].toLowerCase())?btn(esc(l.title)+' →','lesson',i):'').join('')+'<h3>继续探索</h3>'+terms.map((x,i)=>i!==termIndex&&i<5?termRow(x,i):'').join('')+'</article></div>';
+}
+function relatedConcepts(i){
+ let group=conceptGroups.find(g=>g[2].includes(i));
+ if(!group)return '';
+ return '<section class="detail panel section"><h3>关系与关联术语</h3><p>'+group[1]+'</p><div class="relationLine">'+group[2].filter(n=>n!==i).map(n=>btn(esc(terms[n][0])+' ›','term',n,'chip')).join('')+'</div></section>';
+}
+function workshop(){
+ let w=workshops[workshopIndex];
+ content.innerHTML='<div class="pagehead"><h1>实战工坊</h1><p>选择一个真实任务，使用模板完成练习。复制后可在常用的 AI 工具中使用。</p></div><div class="workgrid">'+workshops.map((x,i)=>'<button class="panel" style="text-align:left;border-color:'+(i===workshopIndex?'#58ae91':'var(--line)')+'" data-action="work" data-value="'+i+'"><span class="tag">'+x[1]+'</span><h3 style="margin-top:8px">'+x[0]+'</h3><p>'+x[2]+'</p></button>').join('')+'</div><section class="section panel detail"><h3>'+w[0]+' · 练习步骤</h3><ol>'+w[3].map(s=>'<li>'+s+'</li>').join('')+'</ol><h3>提示模板</h3><pre class="template" id="promptText">'+esc(w[4])+'</pre>'+btn('复制模板','copy','','btn primary')+'<div class="notice" id="copyNotice" aria-live="polite"></div></section>';
+}
+async function copyPrompt(){
+ let msg=document.getElementById('copyNotice');
+ try{await navigator.clipboard.writeText(workshops[workshopIndex][4]);msg.textContent='已复制模板。'}
+ catch(e){let range=document.createRange();range.selectNodeContents(document.getElementById('promptText'));let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);msg.textContent='已选中模板，请按 Ctrl+C 或复制。'}
+}
+function toolsPage(){
+ content.innerHTML='<div class="pagehead"><h1>工具清单</h1><p>按任务选择工具。先掌握常用操作，再扩展工具范围。</p></div><div class="filters">'+['全部','文档','表格','演示','开发','协作'].map(t=>btn(t,'toolFilter',t,'chip '+(toolFilter===t?'active':''))).join('')+'</div><div class="toolsgrid">'+toolsList.filter(t=>toolFilter==='全部'||t[1]===toolFilter).map(t=>'<article class="panel"><span class="tag">'+t[1]+'</span><h3 style="margin-top:9px">'+t[0]+'</h3><p>'+t[2]+'</p><a class="btn" href="'+t[3]+'" target="_blank" rel="noopener noreferrer">查看学习资源 ↗</a></article>').join('')+'</div><div class="footer">软件可根据学校提供的许可和课程要求选择。</div>';
+}
+function assessmentResult(){
+ let target=document.getElementById('assessmentResult');
+ if(!assessmentItems.every((_,i)=>assessment[i])){target.innerHTML='<p class="notice">请先回答全部问题。</p>';return}
+ let suggested=assessmentItems.filter((x,i)=>assessment[i]==='需要练习').map(x=>x[1]);
+ target.innerHTML='<div class="callout"><b>建议学习顺序</b><p>'+(suggested.length?'从需要练习的项目开始，按顺序完成练习。':'你已能独立完成这些任务，可以尝试项目实践。')+'</p></div><div class="stack">'+(suggested.length?suggested:[10,12,14]).map(i=>'<div class="panel lessonItem"><div><div class="lessonLabel">第 '+(i+1)+' 节</div><h3>'+lessons[i].title+'</h3><p>'+lessons[i].goal+'</p></div>'+btn('学习 →','lesson',i)+'</div>').join('')+'</div>';
+}
+function render(){
+ updateNav();
+ ({home:guidedHome,plan:planPage,assess,route,lesson,portals:portalPage,terms:termsPage,termDetail,workshop,tools:toolsPage,resources:portalPage,profile:profilePage}[view]||guidedHome)();
+ if(view==='termDetail')content.innerHTML+=relatedConcepts(termIndex);
+ let tabs=['route','plan','assess'].includes(view)?[['route','课程路线'],['assess','起点测评'],['plan','四周计划']]:
+ ['resources','portals','terms','tools'].includes(view)?[['portals','AI 传送门'],['terms','概念速查'],['tools','工具清单']]:[];
+ if(tabs.length)content.innerHTML='<div class="groupTabs" aria-label="分类导航">'+tabs.map(([id,n])=>btn(n,'go',id,'chip '+((view===id||(view==='resources'&&id==='portals'))?'active':''))).join('')+'</div>'+content.innerHTML;
+}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-action]');if(!b)return;
+ let a=b.dataset.action,v=b.dataset.value;
+ switch(a){
+ case 'go':go(v);break;
+ case 'allRoute':stageFilter=-1;go('route');break;
+ case 'stage':stageFilter=+v;go('route');break;
+ case 'filter':stageFilter=+v;render();break;
+ case 'lesson':openLesson(+v);break;
+ case 'finish':finish();break;
+ case 'term':termIndex=+v;go('termDetail');break;
+ case 'conceptMode':conceptMode=v;render();break;
+ case 'conceptGroup':conceptFocus=+v;render();break;
+ case 'flowStep':flowIndex=+v;render();break;
+ case 'work':workshopIndex=+v;render();break;
+ case 'copy':copyPrompt();break;
+ case 'portalFilter':portalFilter=v;render();break;
+ case 'favorite':{let f=new Set(state.favorites||[]);f.has(v)?f.delete(v):f.add(v);state.favorites=[...f];save();render();break}
+ case 'profileSwitch':if(profileStore.select(v)){state=loadState();assessment=[];render()}break;
+ case 'assessAnswer':{let [i,answer]=v.split('|');assessment[+i]=answer;render();break}
+ case 'assessResult':assessmentResult();break;
+ case 'toolFilter':toolFilter=v;render();break;
+ case 'recommended':workshopIndex=state.track==='计算机专业'?2:state.track==='商科与管理'||state.track==='理工与科研'?1:state.track==='文科与社科'?3:0;go('workshop');break;
+ case 'reset':if(confirm('确定清除当前浏览器中的课程进度和练习记录吗？')){state.done=[];state.checks={};save();render()}break;
+ }
+});
+document.addEventListener('change',e=>{
+ let el=e.target;
+ if(el.id==='planTrack'){state.track=el.value;state.weeks=[];save();render()}
+ if(el.id==='planBudget'){state.budget=+el.value;save();render()}
+ if(el.matches('[data-week]')){let w=new Set(state.weeks||[]);el.checked?w.add(+el.dataset.week):w.delete(+el.dataset.week);state.weeks=[...w];save()}
+ if(el.matches('[data-check]')){let a=new Set(state.checks[selected]||[]),k=+el.dataset.check;el.checked?a.add(k):a.delete(k);state.checks[selected]=[...a];save()}
+ if(el.id==='track'){state.track=el.value;save()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='termSearch'){termQuery=e.target.value;drawTerms()}
+ if(e.target.matches('[data-note]')){state.notes=state.notes||{};state.notes[state.track+'-'+e.target.dataset.note]=e.target.value;save()}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='profileForm')return;
+ e.preventDefault();
+ let id=document.getElementById('newProfile').value.trim();
+ let notice=document.getElementById('profileNotice');
+ let copy=document.getElementById('copyProgress').checked;
+ if(id.length<2||id.length>24){notice.textContent='请输入 2 至 24 个字符的学习 ID。';return}
+ if(!profileStore.create(id)){notice.textContent='该 ID 已存在，请在上方切换档案。';return}
+ if(copy)profileStore.write(state);
+ state=loadState();assessment=[];render();
+});
+render();
+
+</script>
+<script>
+(function(){
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let seen=false;
+ try{seen=sessionStorage.getItem('ha-singularity-intro')==='1'}catch(e){}
+ if(seen||reduced.matches)return;
+ const layout=document.querySelector('.layout');
+ if(!layout)return;
+ const overlay=document.createElement('div');
+ overlay.className='entrance';
+ overlay.setAttribute('role','dialog');
+ overlay.setAttribute('aria-modal','true');
+ overlay.setAttribute('aria-label','H-A奇点社区入口动画');
+ overlay.innerHTML='<div class="entranceScene" aria-hidden="true"><div class="orbitScene singularityScene">'+singularityArt('entry')+'</div>'+
+ '<div class="entranceName">H-A奇点社区</div><div class="entranceSub">H-A SINGULARITY COMMUNITY</div>'+
+ '<div class="entranceProgress"><span></span></div></div><button type="button" class="entranceSkip">跳过动画 →</button>';
+ document.body.appendChild(overlay);
+ layout.inert=true;
+ const skip=overlay.querySelector('button');
+ let closing=false,timer;
+ function close(){
+  if(closing)return;
+  closing=true;
+  try{sessionStorage.setItem('ha-singularity-intro','1')}catch(e){}
+  clearTimeout(timer);
+  document.removeEventListener('keydown',onKey);
+  overlay.classList.add('leaving');
+  layout.inert=false;
+  setTimeout(()=>overlay.remove(),240);
+ }
+ function onKey(e){if(e.key==='Escape'){e.preventDefault();close()}}
+ skip.addEventListener('click',close);
+ document.addEventListener('keydown',onKey);
+ skip.focus({preventScroll:true});
+ timer=setTimeout(close,1750);
+})();
+
+</script>
+</body></html>
